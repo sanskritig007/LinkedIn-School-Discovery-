@@ -1,0 +1,136 @@
+{
+  "dataset_notice": "CLEARLY LABELLED OFFLINE DEMO SNAPSHOT (Used ONLY when mode='demo' is explicitly selected for zero-key offline testing. Live 'auto' mode always fetches fresh posts & commenters directly via Serper + Apify.)",
+  "phrase": "K12 B2B Sales",
+  "posts": [
+    {
+      "post_url": "https://www.linkedin.com/posts/abhineet-s-srivastava-6456353b_hiring-institutionalsales-b2bsales-activity-7532294195320020992-v-Rt",
+      "author": "Abhineet S. Srivastava",
+      "date": "2026-11-27",
+      "snippet": "WE ARE HIRING | Institutional Sales Manager – K12 (B2B Sales) Locations: Mumbai | Pune | Delhi NCR | Thane | Navi Mumbai..."
+    },
+    {
+      "post_url": "https://www.linkedin.com/posts/amandalanicek_one-thing-vendors-need-to-understand-before-activity-7511044245424689152-HL_B",
+      "author": "Amanda Lanicek",
+      "date": "2026-09-29",
+      "snippet": "As K12 procurement shifts from seasonal bursts to an ongoing search for value, edtech and B2B vendors must adapt their go-to-market strategies."
+    },
+    {
+      "post_url": "https://www.linkedin.com/posts/priya-degala-580a6a1b2_hiring-edtechjobs-b2bsales-activity-7448316398583570432-nyET",
+      "author": "Priya Degala",
+      "date": "2026-04-10",
+      "snippet": "If anyone is working in school sales, curriculum sales or K12 B2B Sales with connections with schools can apply."
+    },
+    {
+      "post_url": "https://www.linkedin.com/posts/michaeledwardspencer_how-to-sell-to-schools-as-vc-and-federal-activity-7302696131258421248-mVsn",
+      "author": "Michael Edward Spencer",
+      "date": "2025-03-04",
+      "snippet": "... B2B strategy, using strategic channel partners or school operators to facilitate sales into large international school networks."
+    },
+    {
+      "post_url": "https://www.linkedin.com/posts/whiteforce2020_studentengagement-education-studentsuccess-activity-7274760277265371136-3lpz",
+      "author": "White Force Group",
+      "date": "2024-12-17",
+      "snippet": "Position - School Engagement Specialist | Experience in K12, B2B Sales | Location - Noida Sector 63..."
+    }
+  ],
+  "commenters": [
+    {
+      "name": "Anudeep Naik",
+      "profile_url": "https://www.linkedin.com/in/anudeepnaik",
+      "headline": "Business strategy, P&L owner, Sales & Ops | Edtech SME | LEAD School | KPMG | IIM B | NTPC | IIT R",
+      "current_role": "Business strategy, P&L owner, Sales & Ops",
+      "organisation": "LEAD School (Ex) / Edtech SME",
+      "location": "India",
+      "comments": [
+        "If anyone is working in school sales, curriculum sales or K12 B2B Sales with connections with schools..."
+      ],
+      "commented_post_urls": [
+        "https://www.linkedin.com/posts/priya-degala-580a6a1b2_hiring-edtechjobs-b2bsales-activity-7448316398583570432-nyET"
+      ]
+    },
+    {
+      "name": "Vrushabh Kole",
+      "profile_url": "https://www.linkedin.com/in/vrushabh-kole-4a1a3b161",
+      "headline": "Key Account Manager | iPlanet Education | Apple Education Solutions | Google for Education | Samsung Education Solutions | Digital Transformation in Schools & Universities",
+      "current_role": "Key Account Manager",
+      "organisation": "iPlanet Education",
+      "location": "Pune, India",
+      "comments": [
+        "Interested for Pune"
+      ],
+      "commented_post_urls": [
+        "https://www.linkedin.com/posts/priya-degala-580a6a1b2_hiring-edtechjobs-b2bsales-activity-7448316398583570432-nyET"
+      ]
+    },
+    {
+      "name": "Rajendra Soni",
+      "profile_url": "https://www.linkedin.com/in/rajendra-soni-1537b132",
+      "headline": "Oxford University Press | Book Publishing | K-8 Books Sales | Curriculum Sales | Ed-Tech Sales | SaaS Platform Sales | K-12 Sales | B2B Sales",
+      "current_role": "K-12 & Curriculum Sales",
+      "organisation": "Oxford University Press",
+      "location": "India",
+      "comments": [
+        "++"
+      ],
+      "commented_post_urls": [
+        "https://www.linkedin.com/posts/priya-degala-580a6a1b2_hiring-edtechjobs-b2bsales-activity-7448316398583570432-nyET"
+      ]
+    },
+    {
+      "name": "Dibyendu Goswami",
+      "profile_url": "https://www.linkedin.com/in/dibyendu-goswami-b0a788322",
+      "headline": "Sales Manager at Chetna Publishing mumbai",
+      "current_role": "Sales Manager",
+      "organisation": "Chetna Publishing",
+      "location": "Delhi / Mumbai, India",
+      "comments": [
+        "Interested having experience of 20 years in education publishing industry, interested for delhi region"
+      ],
+      "commented_post_urls": [
+        "https://www.linkedin.com/posts/abhineet-s-srivastava-6456353b_hiring-institutionalsales-b2bsales-activity-7532294195320020992-v-Rt"
+      ]
+    },
+    {
+      "name": "Avinash Raju Pitta",
+      "profile_url": "https://www.linkedin.com/in/avinashrajupitta",
+      "headline": "Business Development at Wisibles ERP Solutions | MBA – NMIMS (OPM) | Ex-Next Education India Pvt Ltd | Entrepreneur",
+      "current_role": "Business Development",
+      "organisation": "Wisibles ERP Solutions",
+      "location": "India",
+      "comments": [
+        "Interested"
+      ],
+      "commented_post_urls": [
+        "https://www.linkedin.com/posts/priya-degala-580a6a1b2_hiring-edtechjobs-b2bsales-activity-7448316398583570432-nyET"
+      ]
+    },
+    {
+      "name": "Nitinsingh Patil",
+      "profile_url": "https://www.linkedin.com/in/nitinsingh-patil-181945248",
+      "headline": "Area Sales Manager in Varthana Finance, responsible for Institutional Funding, Mortgage Loan & Business Loans in ROM & Pune.",
+      "current_role": "Area Sales Manager",
+      "organisation": "Varthana Finance",
+      "location": "Pune, India",
+      "comments": [
+        "Interested"
+      ],
+      "commented_post_urls": [
+        "https://www.linkedin.com/posts/priya-degala-580a6a1b2_hiring-edtechjobs-b2bsales-activity-7448316398583570432-nyET"
+      ]
+    },
+    {
+      "name": "Sushmita Bahekar",
+      "profile_url": "https://www.linkedin.com/in/sushmitabahekar",
+      "headline": "Supply chain analyst, Operations analyst",
+      "current_role": "Supply chain analyst",
+      "organisation": "Not specified",
+      "location": "Nagpur / Hyderabad, India",
+      "comments": [
+        "Intrested for nagpur and hyderabad location"
+      ],
+      "commented_post_urls": [
+        "https://www.linkedin.com/posts/priya-degala-580a6a1b2_hiring-edtechjobs-b2bsales-activity-7448316398583570432-nyET"
+      ]
+    }
+  ]
+}

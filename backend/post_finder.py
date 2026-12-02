@@ -31,7 +31,7 @@ def extract_date_from_linkedin_url(url: str, fallback_date: str = "Recent") -> s
     LinkedIn post URLs contain an activity ID (e.g. activity-7532294195320020992).
     LinkedIn encodes the exact post creation timestamp inside the top bits (id >> 22).
     """
-    match = re.search(r"activity-(\d{18,20})", url)
+    match = re.search(r"activity[:-](\d{18,20})", url)
     if match:
         try:
             activity_id = int(match.group(1))
@@ -106,6 +106,7 @@ def find_linkedin_posts(phrase: str, limit: int = 5) -> List[LinkedInPost]:
         (f'site:linkedin.com/posts "{phrase}"', True),
         (f'site:linkedin.com/posts "{phrase}"', False),
         (f"site:linkedin.com/posts {phrase}", True),
+        (f"site:linkedin.com/posts {phrase}", False),
     ]
 
     posts: List[LinkedInPost] = []
