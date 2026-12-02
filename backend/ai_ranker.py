@@ -356,6 +356,7 @@ def rank_commenters(phrase: str, commenters: List[RawCommenter]) -> List[RankedC
                 ),
                 commented_post_urls=person.commented_post_urls,
                 sample_comment=person.comments[0][:180] if person.comments else "",
+                all_comments=person.comments,
             )
         )
 

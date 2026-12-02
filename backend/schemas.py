@@ -85,6 +85,10 @@ class RankedCommenter(BaseModel):
         default="",
         description="A short snippet of what they commented on the post"
     )
+    all_comments: List[str] = Field(
+        default_factory=list,
+        description="All public comments written by this person across the discovered posts"
+    )
 
 
 # ==========================================
