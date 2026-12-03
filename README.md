@@ -2,6 +2,7 @@
 
 An AI-powered application that starts from a search topic phrase (e.g. `"K12 B2B Sales"`), discovers 5 recent LinkedIn posts, extracts and deduplicates everyone who commented on them, and ranks those commenters by relevance to EDXSO's school-ecosystem outreach using **Vector Embeddings + LLM Classification**.
 
+> **Live App:** [linked-in-school-discovery.vercel.app](https://linked-in-school-discovery.vercel.app/)  
 > **Demo Video:** [Watch Walkthrough on Google Drive](https://drive.google.com/file/d/1I3RGry4Bn62ZfSLEpSgc6vJ9YrsRnnwF/view?usp=sharing)
 
 ---
