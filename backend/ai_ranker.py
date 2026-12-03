@@ -133,9 +133,32 @@ def fetch_embeddings(texts: List[str], gemini_key: str) -> Tuple[List[List[float
 # ==========================================
 # STEP 3: LLM Context Classification (50% Weight)
 # ==========================================
+def extract_json_list(raw_text: str) -> list:
+    """Safely parse a JSON array or {'results': [...]} object even if wrapped in markdown fences."""
+    cleaned = raw_text.strip()
+    if "```" in cleaned:
+        match = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned)
+        if match:
+            cleaned = match.group(1).strip()
+
+    # Find first '{' or '[' if any extra text precedes the JSON
+    start_obj = cleaned.find("{")
+    start_arr = cleaned.find("[")
+    starts = [i for i in (start_obj, start_arr) if i != -1]
+    if starts:
+        cleaned = cleaned[min(starts) :]
+
+    parsed = json.loads(cleaned)
+    if isinstance(parsed, dict):
+        return parsed.get("results", [])
+    if isinstance(parsed, list):
+        return parsed
+    return []
+
+
 def call_llm_json(prompt: str, groq_key: str, gemini_key: str) -> list:
     """
-    Call Groq (with automatic fallback & 429 rate-limit retry) or Gemini,
+    Call Groq (with automatic fallback & 429/400 retry) or Gemini,
     and return parsed JSON list.
     """
     if groq_key:
@@ -143,8 +166,8 @@ def call_llm_json(prompt: str, groq_key: str, gemini_key: str) -> list:
             "Authorization": f"Bearer {groq_key}",
             "Content-Type": "application/json",
         }
-        # Try primary model, fallback to 20B model or wait briefly on 429 TPM limit
-        models_to_try = [GROQ_MODEL, "openai/gpt-oss-20b"]
+        # Try primary model, fallback to 20B / Qwen model on empty content or 429
+        models_to_try = [GROQ_MODEL, "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
         last_error = ""
 
         for attempt in range(4):
@@ -154,13 +177,16 @@ def call_llm_json(prompt: str, groq_key: str, gemini_key: str) -> list:
                 "messages": [
                     {
                         "role": "system",
-                        "content": "You are a precise B2B education analyst. Always respond with valid JSON containing a 'results' array.",
+                        "content": "You are a precise B2B education analyst. Respond ONLY with valid JSON containing a 'results' array. No markdown or extra prose.",
                     },
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": 0.1,
-                "response_format": {"type": "json_object"},
+                "max_completion_tokens": 2500,
             }
+            if "gpt-oss" in model_name:
+                payload["reasoning_effort"] = "low"
+
             resp = requests.post(
                 "https://api.groq.com/openai/v1/chat/completions",
                 headers=headers,
@@ -168,15 +194,23 @@ def call_llm_json(prompt: str, groq_key: str, gemini_key: str) -> list:
                 timeout=60,
             )
             if resp.status_code == 200:
-                content = resp.json()["choices"][0]["message"]["content"]
-                parsed = json.loads(content)
-                return parsed.get("results", [])
+                msg = resp.json()["choices"][0]["message"]
+                content = (msg.get("content") or "").strip()
+                if not content:
+                    last_error = f"Empty response from {model_name}"
+                    continue
+                try:
+                    return extract_json_list(content)
+                except Exception as parse_exc:
+                    last_error = f"JSON parse error: {parse_exc}"
+                    continue
 
             last_error = f"Groq API Error ({resp.status_code}): {resp.text[:400]}"
             if resp.status_code == 429 and attempt < 3:
-                # If switching to 20B also hits limit, wait briefly for TPM window reset
                 if attempt >= 1:
                     time.sleep(15)
+                continue
+            if resp.status_code == 400 and attempt < 3:
                 continue
             raise RuntimeError(last_error)
 
@@ -311,18 +345,22 @@ def rank_commenters(phrase: str, commenters: List[RawCommenter]) -> List[RankedC
     target_vector = all_vectors[0]
     person_vectors = all_vectors[1:]
 
-    # 2. Run LLM structured classification in batches of 8 (keeps Groq TPM well under free limits)
+    # 2. Run LLM structured classification in batches of 6 (keeps Groq output fast & reliable)
     llm_results: Dict[str, dict] = {}
-    batch_size = 8
+    batch_size = 6
     for i in range(0, len(commenters), batch_size):
         batch = commenters[i : i + batch_size]
-        batch_map = classify_commenters_batch(
-            phrase,
-            batch,
-            groq_key=groq_key,
-            gemini_key=gemini_key,
-        )
-        llm_results.update(batch_map)
+        try:
+            batch_map = classify_commenters_batch(
+                phrase,
+                batch,
+                groq_key=groq_key,
+                gemini_key=gemini_key,
+            )
+            llm_results.update(batch_map)
+        except Exception as batch_err:
+            # Never crash the whole pipeline if one LLM batch fails; fall back to embedding score
+            print(f"[Warning] LLM batch {i // batch_size + 1} fallback: {batch_err}")
 
     # 3. Combine scores & build RankedCommenter objects
     ranked: List[RankedCommenter] = []
