@@ -10,6 +10,7 @@ from typing import List, Optional
 warnings.filterwarnings("ignore", message=".*urllib3 v2 only supports OpenSSL.*")
 
 import requests
+# pyrefly: ignore[missing-import]
 from dotenv import load_dotenv
 
 from schemas import LinkedInPost
@@ -24,6 +25,22 @@ SERPER_URL = "https://google.serper.dev/search"
 def clean_linkedin_url(url: str) -> str:
     """Remove tracking query params (?utm_source=...) so duplicate links don't slip in."""
     return url.split("?")[0].rstrip("/")
+
+
+def resolve_short_linkedin_url(url: str) -> str:
+    """Expand short lnkd.in links into full linkedin.com/posts/... URLs for Apify."""
+    if "lnkd.in/" not in url:
+        return url
+    try:
+        resp = requests.get(
+            url,
+            allow_redirects=True,
+            timeout=10,
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        return resp.url
+    except Exception:
+        return url
 
 
 def extract_date_from_linkedin_url(url: str, fallback_date: str = "Recent") -> str:
@@ -160,7 +177,8 @@ def build_posts_from_manual_urls(urls: List[str], limit: int = 5) -> List[Linked
     seen = set()
 
     for raw_url in urls:
-        clean_url = clean_linkedin_url(raw_url.strip())
+        expanded_url = resolve_short_linkedin_url(raw_url.strip())
+        clean_url = clean_linkedin_url(expanded_url)
         if not clean_url or clean_url in seen:
             continue
         seen.add(clean_url)

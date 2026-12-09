@@ -9,6 +9,7 @@ from typing import Dict, List, Tuple
 warnings.filterwarnings("ignore", message=".*urllib3 v2 only supports OpenSSL.*")
 
 import requests
+# pyrefly: ignore[missing-import]
 from dotenv import load_dotenv
 
 from post_finder import build_posts_from_manual_urls, find_linkedin_posts
@@ -203,8 +204,8 @@ def load_labelled_demo_dataset() -> Tuple[List[LinkedInPost], List[RawCommenter]
 if __name__ == "__main__":
     user_arg = sys.argv[1] if len(sys.argv) > 1 else "K12 B2B Sales"
 
-    # If user passes a direct LinkedIn post URL, extract commenters from that exact post!
-    if "linkedin.com/" in user_arg:
+    # If user passes a direct LinkedIn post URL (including lnkd.in short links), extract from that exact post!
+    if "linkedin.com/" in user_arg or "lnkd.in/" in user_arg:
         raw_urls = [u.strip() for u in user_arg.split(",") if u.strip()]
         print(f"\n[Manual Post Mode] Using {len(raw_urls)} particular LinkedIn post URL(s)...")
         posts = build_posts_from_manual_urls(raw_urls, limit=5)
